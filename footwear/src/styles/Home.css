@@ -1,0 +1,444 @@
+
+/* Hero Section */
+.hero {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-slide {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(45px, 8.7vw, 125px);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+}
+
+/* Hero Content */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 46%;
+  max-width: 560px;
+  color: #222;
+  animation: contentAnimation 0.7s ease;
+}
+
+@keyframes contentAnimation {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-small-title {
+  margin: 0 0 12px;
+  color: #f58220;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.hero-content h1 {
+  margin: 0 0 20px;
+  color: #222;
+  font-size: clamp(38px, 4.3vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-description {
+  max-width: 420px;
+  margin: 0 0 30px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 14px 27px;
+  background: #f58220;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #222;
+  color: #fff;
+}
+
+/* Price Circle */
+.hero-price {
+  position: absolute;
+  z-index: 4;
+  top: 13%;
+  right: 8%;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f58220;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Decorative Text Image */
+.hero-text-image {
+  position: absolute;
+  z-index: 1;
+  top: 10%;
+  right: 9%;
+  width: 34%;
+  max-width: 460px;
+  max-height: 65%;
+  object-fit: contain;
+  animation: imageAnimation 0.8s ease;
+}
+
+/* Shoe Image */
+.hero-shoe {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 0;
+  width: 43%;
+  max-width: 590px;
+  max-height: 88%;
+  object-fit: contain;
+  object-position: center bottom;
+  animation: shoeAnimation 0.8s ease;
+}
+
+@keyframes imageAnimation {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shoeAnimation {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slider Arrows */
+.hero-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-arrow:hover {
+  background: #f58220;
+  color: #fff;
+}
+
+.hero-prev {
+  left: 13px;
+}
+
+.hero-next {
+  right: 13px;
+}
+
+/* Slider Dots */
+.hero-dots {
+  position: absolute;
+  z-index: 5;
+  bottom: 20px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translateX(-50%);
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: #aaa;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-dot.active {
+  width: 25px;
+  background: #f58220;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .hero-slide {
+    min-height: 530px;
+    padding: 0 7%;
+  }
+
+  .hero-content {
+    width: 48%;
+  }
+
+  .hero-shoe {
+    width: 46%;
+    right: 3%;
+  }
+
+  .hero-text-image {
+    width: 36%;
+    right: 7%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero-slide {
+    min-height: 650px;
+    align-items: flex-start;
+    padding: 65px 9% 0;
+    background-position: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-small-title {
+    font-size: 12px;
+  }
+
+  .hero-content h1 {
+    font-size: 35px;
+  }
+
+  .hero-description {
+    max-width: 290px;
+    font-size: 13px;
+  }
+
+  .hero-button {
+    padding: 12px 20px;
+    font-size: 11px;
+  }
+
+  .hero-price {
+    top: 34%;
+    right: 8%;
+    width: 58px;
+    height: 58px;
+    font-size: 13px;
+  }
+
+  .hero-text-image {
+    top: 47%;
+    right: 5%;
+    width: 70%;
+    max-height: 30%;
+  }
+
+  .hero-shoe {
+    right: 2%;
+    bottom: 35px;
+    width: 90%;
+    max-height: 40%;
+  }
+
+  .hero-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+  }
+
+  .hero-prev {
+    left: 5px;
+  }
+
+  .hero-next {
+    right: 5px;
+  }
+
+  .hero-dots {
+    bottom: 12px;
+  }
+}
+
+/* ==============================
+   MOST POPULAR PRODUCTS
+================================ */
+
+.popular-products {
+  width: 100%;
+  padding: 80px 6%;
+  background-color: #fff;
+}
+
+.popular-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.popular-heading p {
+  color: #888;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.popular-heading h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+.popular-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.popular-product-card {
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.popular-product-card:hover {
+  transform: translateY(-7px);
+}
+
+.popular-product-image {
+  width: 100%;
+  height: 280px;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+
+.popular-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.popular-product-card:hover .popular-product-image img {
+  transform: scale(1.06);
+}
+
+.popular-product-info {
+  padding: 18px 5px;
+}
+
+.popular-product-brand {
+  color: #888;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.popular-product-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 12px;
+}
+
+.popular-product-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.popular-product-price del {
+  color: #999;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.product-message {
+  text-align: center;
+  padding: 35px 0;
+  color: #777;
+  font-size: 16px;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+  .popular-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .popular-products {
+    padding: 55px 5%;
+  }
+
+  .popular-heading h2 {
+    font-size: 27px;
+  }
+
+  .popular-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .popular-product-image {
+    height: 190px;
+  }
+
+  .popular-product-info h3 {
+    font-size: 14px;
+  }
+}
