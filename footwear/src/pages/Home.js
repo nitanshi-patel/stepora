@@ -35,9 +35,15 @@ function Home() {
   // Fetch Products from Backend
   useEffect(() => {
     const fetchProducts = async () => {
-      const data = await getProducts();
-      setProducts(data);
-      setLoading(false);
+      try {
+        const data = await getProducts();
+        setProducts(data);
+      } catch (error) {
+        console.error('Product Fetch Error:', error);
+        setProducts([]);
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchProducts();
@@ -157,15 +163,21 @@ function Home() {
             {products.map((product) => (
               <div className="popular-product-card" key={product._id}>
                 <div className="popular-product-image">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                  />
+                  {product.images && product.images.length > 0 ? (
+                    <img
+                      src={product.images[0]}
+                      alt={product.name}
+                    />
+                  ) : (
+                    <div className="product-image-placeholder">
+                      STEPORA
+                    </div>
+                  )}
                 </div>
 
                 <div className="popular-product-info">
                   <p className="popular-product-brand">
-                    {product.brand}
+                    {product.category}
                   </p>
 
                   <h3>{product.name}</h3>
@@ -173,8 +185,8 @@ function Home() {
                   <div className="popular-product-price">
                     <span>₹{product.price}</span>
 
-                    {product.oldPrice > 0 && (
-                      <del>₹{product.oldPrice}</del>
+                    {product.originalPrice > product.price && (
+                      <del>₹{product.originalPrice}</del>
                     )}
                   </div>
                 </div>
