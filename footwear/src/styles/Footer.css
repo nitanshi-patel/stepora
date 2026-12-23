@@ -1,0 +1,182 @@
+/* ==============================
+   STEPORA FOOTER
+================================ */
+
+.stepora-footer {
+  width: 100%;
+  background: #24211e;
+  color: #f5f1eb;
+  font-family: 'Poppins', sans-serif;
+  padding: 65px 8% 0;
+  box-sizing: border-box;
+}
+
+/* Main Footer Container */
+
+.footer-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
+  gap: 45px;
+  padding-bottom: 55px;
+}
+
+/* Brand Section */
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-logo {
+  width: 145px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  color: #c5beb5;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+/* Social Icons */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #625b53;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f1eb;
+  font-size: 16px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: #e87524;
+  border-color: #e87524;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Footer Columns */
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  position: relative;
+}
+
+.footer-column h3::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #e87524;
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+}
+
+.footer-column a {
+  color: #c5beb5;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #e87524;
+  padding-left: 5px;
+}
+
+/* Contact Information */
+
+.footer-contact p {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #c5beb5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.footer-contact p svg {
+  color: #e87524;
+  font-size: 17px;
+  min-width: 17px;
+  margin-top: 2px;
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+  max-width: 1250px;
+  margin: 0 auto;
+  border-top: 1px solid #49433d;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.footer-bottom p,
+.footer-bottom span {
+  color: #aaa198;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 576px) {
+  .stepora-footer {
+    padding: 45px 6% 0;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-bottom: 35px;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 0;
+  }
+}

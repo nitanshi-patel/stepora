@@ -1,5 +1,7 @@
+/* =========================================
+   HERO SECTION
+========================================= */
 
-/* Hero Section */
 .hero {
   width: 100%;
   max-width: 100%;
@@ -21,7 +23,6 @@
   box-sizing: border-box;
 }
 
-/* Hero Content */
 .hero-content {
   position: relative;
   z-index: 3;
@@ -84,7 +85,6 @@
   color: #fff;
 }
 
-/* Price Circle */
 .hero-price {
   position: absolute;
   z-index: 4;
@@ -102,7 +102,6 @@
   font-weight: 600;
 }
 
-/* Decorative Text Image */
 .hero-text-image {
   position: absolute;
   z-index: 1;
@@ -115,7 +114,6 @@
   animation: imageAnimation 0.8s ease;
 }
 
-/* Shoe Image */
 .hero-shoe {
   position: absolute;
   z-index: 2;
@@ -153,7 +151,6 @@
   }
 }
 
-/* Slider Arrows */
 .hero-arrow {
   position: absolute;
   z-index: 5;
@@ -186,7 +183,6 @@
   right: 13px;
 }
 
-/* Slider Dots */
 .hero-dots {
   position: absolute;
   z-index: 5;
@@ -214,43 +210,228 @@
   background: #f58220;
 }
 
-/* Tablet */
-@media (max-width: 1000px) {
+/* =========================================
+   MOST POPULAR PRODUCTS
+========================================= */
+
+.popular-products {
+  width: 100%;
+  padding: 85px 6%;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.popular-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.popular-heading p {
+  color: #f58220;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.popular-heading h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+}
+
+/* Product Grid */
+
+.popular-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* Product Card */
+
+.popular-product-card {
+  min-width: 0;
+  background: #fff;
+  transition: transform 0.35s ease;
+}
+
+.popular-product-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Product Image */
+
+.popular-product-image {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background: #f7f6f3;
+}
+
+.popular-product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  padding: 15px;
+  box-sizing: border-box;
+  transition: transform 0.5s ease;
+}
+
+.popular-product-card:hover .popular-product-image img {
+  transform: scale(1.07);
+}
+
+.product-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f58220;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* Add to Cart Button */
+
+.add-to-cart-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 20px);
+  width: 82%;
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  background: #f58220;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+}
+
+.popular-product-card:hover .add-to-cart-btn,
+.popular-product-card:focus-within .add-to-cart-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.add-to-cart-btn:hover {
+  background: #222;
+}
+
+.add-to-cart-btn svg {
+  font-size: 16px;
+}
+
+/* Product Details */
+
+.popular-product-info {
+  padding: 20px 2px 10px;
+}
+
+.popular-product-brand {
+  color: #999;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 9px;
+}
+
+.popular-product-info h3 {
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  min-height: 48px;
+}
+
+.popular-product-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #222;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.popular-product-price del {
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.product-message {
+  text-align: center;
+  padding: 35px 0;
+  color: #777;
+  font-size: 16px;
+}
+
+/* =========================================
+   HERO AND PRODUCTS - TABLET
+========================================= */
+
+@media (max-width: 992px) {
   .hero-slide {
-    min-height: 530px;
-    padding: 0 7%;
+    min-height: 520px;
+    padding: 0 55px;
   }
 
   .hero-content {
-    width: 48%;
+    width: 50%;
   }
 
   .hero-shoe {
-    width: 46%;
-    right: 3%;
+    width: 45%;
   }
 
-  .hero-text-image {
-    width: 36%;
-    right: 7%;
+  .popular-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 22px;
+  }
+
+  .popular-product-image {
+    height: 280px;
   }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+/* =========================================
+   HERO AND PRODUCTS - MOBILE
+========================================= */
+
+@media (max-width: 576px) {
   .hero-slide {
     min-height: 650px;
+    padding: 45px 25px;
     align-items: flex-start;
-    padding: 65px 9% 0;
-    background-position: center;
   }
 
   .hero-content {
     width: 100%;
+    max-width: 100%;
   }
 
   .hero-small-title {
     font-size: 12px;
+    letter-spacing: 2px;
   }
 
   .hero-content h1 {
@@ -258,40 +439,40 @@
   }
 
   .hero-description {
-    max-width: 290px;
     font-size: 13px;
+    max-width: 100%;
   }
 
   .hero-button {
     padding: 12px 20px;
-    font-size: 11px;
-  }
-
-  .hero-price {
-    top: 34%;
-    right: 8%;
-    width: 58px;
-    height: 58px;
-    font-size: 13px;
-  }
-
-  .hero-text-image {
-    top: 47%;
-    right: 5%;
-    width: 70%;
-    max-height: 30%;
   }
 
   .hero-shoe {
-    right: 2%;
+    width: 75%;
+    max-width: 350px;
+    max-height: 43%;
+    right: 5%;
     bottom: 35px;
-    width: 90%;
-    max-height: 40%;
+  }
+
+  .hero-text-image {
+    width: 55%;
+    max-width: 250px;
+    top: 43%;
+    right: 7%;
+  }
+
+  .hero-price {
+    width: 58px;
+    height: 58px;
+    font-size: 13px;
+    top: 45%;
+    right: 7%;
   }
 
   .hero-arrow {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     font-size: 19px;
   }
 
@@ -303,142 +484,507 @@
     right: 5px;
   }
 
-  .hero-dots {
-    bottom: 12px;
-  }
-}
-
-/* ==============================
-   MOST POPULAR PRODUCTS
-================================ */
-
-.popular-products {
-  width: 100%;
-  padding: 80px 6%;
-  background-color: #fff;
-}
-
-.popular-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.popular-heading p {
-  color: #888;
-  font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.popular-heading h2 {
-  font-size: 36px;
-  font-weight: 700;
-  color: #222;
-  margin: 0;
-}
-
-.popular-product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.popular-product-card {
-  overflow: hidden;
-  background: #fff;
-  transition: transform 0.3s ease;
-}
-
-.popular-product-card:hover {
-  transform: translateY(-7px);
-}
-
-.popular-product-image {
-  width: 100%;
-  height: 280px;
-  background: #f5f5f5;
-  overflow: hidden;
-}
-
-.popular-product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.popular-product-card:hover .popular-product-image img {
-  transform: scale(1.06);
-}
-
-.popular-product-info {
-  padding: 18px 5px;
-}
-
-.popular-product-brand {
-  color: #888;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-}
-
-.popular-product-info h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: #222;
-  margin: 0 0 12px;
-}
-
-.popular-product-price {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.popular-product-price del {
-  color: #999;
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.product-message {
-  text-align: center;
-  padding: 35px 0;
-  color: #777;
-  font-size: 16px;
-}
-
-/* Responsive */
-
-@media (max-width: 992px) {
-  .popular-product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 576px) {
   .popular-products {
     padding: 55px 5%;
+  }
+
+  .popular-heading {
+    margin-bottom: 35px;
   }
 
   .popular-heading h2 {
     font-size: 27px;
   }
 
+  .popular-heading p {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
   .popular-product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
   }
 
   .popular-product-image {
-    height: 190px;
+    height: 175px;
+  }
+
+  .popular-product-info {
+    padding-top: 14px;
+  }
+
+  .popular-product-brand {
+    font-size: 9px;
   }
 
   .popular-product-info h3 {
+    font-size: 13px;
+    min-height: 58px;
+  }
+
+  .popular-product-price {
     font-size: 14px;
+    gap: 7px;
+  }
+
+  .popular-product-price del {
+    font-size: 11px;
+  }
+
+  .add-to-cart-btn {
+    width: 90%;
+    padding: 10px 5px;
+    font-size: 9px;
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    bottom: 8px;
+  }
+}
+
+/* =========================================
+   WHY CHOOSE STEPORA
+========================================= */
+
+.why-stepora {
+  width: 100%;
+  padding: 85px 7%;
+  background: #f8f6f2;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Section Heading */
+
+.why-stepora-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.why-stepora-heading p {
+  color: #f58220;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin: 0 0 12px;
+}
+
+.why-stepora-heading h2 {
+  color: #242424;
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0 0 15px;
+}
+
+.why-stepora-heading span {
+  display: block;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Feature Grid */
+
+.why-stepora-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Feature Card */
+
+.why-stepora-card {
+  padding: 35px 22px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eee9e1;
+  transition: all 0.35s ease;
+}
+
+.why-stepora-card:hover {
+  transform: translateY(-7px);
+  border-color: #f58220;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Feature Icon */
+
+.why-stepora-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #fff3e8;
+  color: #f58220;
+  font-size: 27px;
+  transition: all 0.3s ease;
+}
+
+.why-stepora-card:hover .why-stepora-icon {
+  background: #f58220;
+  color: #fff;
+}
+
+/* Feature Text */
+
+.why-stepora-card h3 {
+  color: #292929;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.why-stepora-card p {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =========================================
+   WHY CHOOSE STEPORA - TABLET
+========================================= */
+
+@media (max-width: 992px) {
+  .why-stepora-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   WHY CHOOSE STEPORA - MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .why-stepora {
+    padding: 55px 5%;
+  }
+
+  .why-stepora-heading {
+    margin-bottom: 35px;
+  }
+
+  .why-stepora-heading h2 {
+    font-size: 27px;
+  }
+
+  .why-stepora-heading span {
+    font-size: 12px;
+  }
+
+  .why-stepora-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .why-stepora-card {
+    padding: 25px 12px;
+  }
+
+  .why-stepora-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .why-stepora-card h3 {
+    font-size: 13px;
+  }
+
+  .why-stepora-card p {
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   FEATURED BRANDS - PREMIUM SHOWCASE
+===================================== */
+
+.featured-brands {
+  width: 100%;
+  padding: 100px 0 90px;
+  background: #f8f5ef;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.featured-brands-heading {
+  text-align: center;
+  margin-bottom: 55px;
+  padding: 0 20px;
+}
+
+.featured-brands-heading p {
+  color: #e87524;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+.featured-brands-heading h2 {
+  color: #25221e;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.featured-brands-heading span {
+  color: #77716a;
+  font-size: 15px;
+}
+
+/* LOGO SLIDER */
+
+.brand-slider {
+  width: 100%;
+  overflow: hidden;
+  padding: 35px 0;
+  position: relative;
+}
+
+.brand-slider-track {
+  display: flex;
+  width: max-content;
+  animation: brandScroll 28s linear infinite;
+}
+
+.brand-slider-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 110px;
+  padding-right: 110px;
+}
+
+.brand-logo {
+  width: 210px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid #eee8df;
+  border-radius: 16px;
+  transition: all 0.35s ease;
+}
+
+.brand-logo:hover {
+  transform: translateY(-8px);
+  border-color: #e87524;
+  box-shadow: 0 15px 35px rgba(40, 30, 20, 0.09);
+}
+
+.brand-logo svg {
+  width: 150px;
+  height: 85px;
+  fill: #29251f;
+  object-fit: contain;
+  transition: all 0.35s ease;
+}
+
+.brand-logo:hover svg {
+  fill: #e87524;
+  transform: scale(1.08);
+}
+
+/* INFINITE LOOP */
+
+@keyframes brandScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-slider:hover .brand-slider-track {
+  animation-play-state: paused;
+}
+
+/* =====================================
+   FEATURED BRANDS - RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .featured-brands {
+    padding: 70px 0;
+  }
+
+  .featured-brands-heading h2 {
+    font-size: 30px;
+  }
+
+  .brand-slider-group {
+    gap: 35px;
+    padding-right: 35px;
+  }
+
+  .brand-logo {
+    width: 155px;
+    height: 105px;
+  }
+
+  .brand-logo svg {
+    width: 115px;
+    height: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-brands-heading h2 {
+    font-size: 26px;
+  }
+
+  .featured-brands-heading span {
+    font-size: 13px;
+  }
+
+  .brand-logo {
+    width: 130px;
+    height: 90px;
+  }
+
+  .brand-logo svg {
+    width: 95px;
+    height: 55px;
+  }
+}
+
+/* =====================================
+   STEPORA NEWSLETTER - PREMIUM
+===================================== */
+
+.stepora-newsletter {
+  width: 100%;
+  padding: 100px 20px;
+  background: #24211e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+.newsletter-content {
+  width: 100%;
+  max-width: 750px;
+}
+
+.newsletter-subtitle {
+  color: #ed8a42;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.newsletter-content h2 {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.newsletter-description {
+  color: #c7c0b8;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 570px;
+  margin: 0 auto 35px;
+}
+
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  max-width: 580px;
+  margin: auto;
+  padding: 7px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  height: 55px;
+  padding: 0 20px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #29251f;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.newsletter-form button {
+  height: 55px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 6px;
+  background: #e87524;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background: #c85b13;
+}
+
+.newsletter-note {
+  display: block;
+  margin-top: 22px;
+  color: #aaa29a;
+  font-size: 12px;
+}
+
+/* =====================================
+   NEWSLETTER - RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .stepora-newsletter {
+    padding: 70px 20px;
+  }
+
+  .newsletter-content h2 {
+    font-size: 30px;
+  }
+
+  .newsletter-description {
+    font-size: 13px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    background: transparent;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .newsletter-form input {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  .newsletter-form button {
+    width: 100%;
   }
 }
